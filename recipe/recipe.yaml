@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: java-access-bridge-wrapper
+  version: "2.0.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/j/java-access-bridge-wrapper/java_access_bridge_wrapper-${{ version }}.tar.gz
+  sha256: eb7d067f5c9fe951110cc532ee6045fd204b31ab7294208eb1db2bbd31ea690e
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+  python:
+    entry_points:
+      - java_tree_reader = "JABWrapper.context_tree_reader"
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - poetry-core
+    - pip
+  run:
+    - python >=${{ python_min }},<4.0.0
+    - pywin32-on-windows
+    - pywin32 >=300,<=311
+    - __win
+
+tests:
+  - python:
+      imports:
+        - JABWrapper
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: Python wrapper for the Windows Java Access Bridge
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/robocorp/java-access-bridge-wrapper.git
+
+extra:
+  recipe-maintainers:
+    - rxm7706
