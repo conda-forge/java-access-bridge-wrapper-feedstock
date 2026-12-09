@@ -16,11 +16,10 @@ source:
 build:
   number: 1
   noarch: python
-  skip: not win
   script: ${{ PYTHON }} -m pip install . -vv
   python:
     entry_points:
-      - java_tree_reader = JABWrapper.context_tree_reader:main
+      - java_tree_reader = 'JABWrapper.context_tree_reader:main'
 
 requirements:
   host:
